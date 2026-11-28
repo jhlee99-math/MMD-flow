@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coulomb-flow"
+version = "0.1.0"
+description = "Particle and mean-field Coulomb flows on the 2D torus, with evaluation on stored results"
+requires-python = ">=3.10"
+# Core (model, spectral solvers, mean-field, linearized covariance, evaluation): NumPy only.
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+ewald = ["finufft", "scipy"]      # force_backend="nufft" / "ewald" (solvers/forces.py)
+transport = ["numba", "scipy"]    # semi-discrete W2^2, cos-cos target only (evaluation/transport.py)
+figure = ["pillow"]               # examples/readme_figure.py render; not used by the library
+
+[tool.setuptools.packages.find]
+where = ["src"]
