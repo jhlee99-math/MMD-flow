@@ -1,0 +1,18 @@
+# Local environments and build outputs
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+/build/
+/dist/
+.DS_Store
+
+# Generated results and local research documents
+/runs/
+/quickstart/
+/results/
+*.npz
+*.npy
+*.pdf
+*.tex
